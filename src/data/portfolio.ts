@@ -1,7 +1,6 @@
 export type Category =
 	| "All"
 	| "App"
-	| "Hygiene"
 	| "Education"
 	| "Fashion"
 	| "Beauty"
@@ -30,7 +29,6 @@ export interface BentoSection {
 export const CATEGORIES: Category[] = [
 	"All",
 	"App",
-	"Hygiene",
 	"Education",
 	"Fashion",
 	"Beauty",
