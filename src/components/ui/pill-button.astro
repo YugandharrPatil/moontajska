@@ -1,15 +1,46 @@
 ---
 export type Props = {
-	href: string;
+	href?: string;
 	text: string;
+	type?: "button" | "submit" | "reset";
+	id?: string;
+	class?: string;
+	ariaControls?: string;
+	ariaExpanded?: boolean;
 };
 
-const { href, text } = Astro.props;
+const {
+	href,
+	text,
+	type = "button",
+	id,
+	class: className = "",
+	ariaControls,
+	ariaExpanded,
+} = Astro.props;
+
+const baseClass =
+	"inline-block text-base font-jost border border-black px-6 py-2 rounded-full transition-all hover:bg-black hover:text-white cursor-pointer";
 ---
 
-<a
-	href={href}
-	class="inline-block text-base font-jost border border-black px-6 py-2 rounded-full transition-all hover:bg-black hover:text-white"
->
-	{text}
-</a>
+{
+	href ? (
+		<a
+			href={href}
+			id={id}
+			class={`${baseClass} ${className}`.trim()}
+		>
+			{text}
+		</a>
+	) : (
+		<button
+			type={type}
+			id={id}
+			aria-controls={ariaControls}
+			aria-expanded={ariaExpanded}
+			class={`${baseClass} ${className}`.trim()}
+		>
+			{text}
+		</button>
+	)
+}

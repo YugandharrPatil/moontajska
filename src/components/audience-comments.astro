@@ -1,138 +1,205 @@
 ---
-import { Image } from "astro:assets";
+import fs from "node:fs";
+import path from "node:path";
 import SectionHeader from "./section-heading.astro";
+import PillButton from "./ui/pill-button.astro";
 
-// Audience comment screenshots
-import imgDeck from "../assets/comments/Moontajska Deck FR 2025.png";
-import img1 from "../assets/comments/Moontajska Deck FR 2025-1.png";
-import img2 from "../assets/comments/Moontajska Deck FR 2025-2.png";
-import img3 from "../assets/comments/Moontajska Deck FR 2025-3.png";
-import img4 from "../assets/comments/Moontajska Deck FR 2025-4.png";
-import img5 from "../assets/comments/Moontajska Deck FR 2025-5.png";
-import img6 from "../assets/comments/Moontajska Deck FR 2025-6.png";
-import img7 from "../assets/comments/Moontajska Deck FR 2025-7.png";
-import img8 from "../assets/comments/Moontajska Deck FR 2025-8.png";
-import img9 from "../assets/comments/Moontajska Deck FR 2025-9.png";
-import img10 from "../assets/comments/Moontajska Deck FR 2025-10.png";
-import img11 from "../assets/comments/Moontajska Deck FR 2025-11.png";
+const commentsDir = path.join(process.cwd(), "public", "comments");
+const imageExtRe = /\.(png|jpe?g|webp|avif|gif)$/i;
 
-// Distribute images into 3 rows with balanced dimensions and aspect ratios
-// Row 1 (slides right)
-const row1 = [imgDeck, img1, img6, img10];
-// Row 2 (slides left)
-const row2 = [img4, img2, img7, img11];
-// Row 3 (slides right)
-const row3 = [img3, img5, img8, img9];
+const commentFiles = fs.existsSync(commentsDir)
+	? fs
+			.readdirSync(commentsDir)
+			.filter((file) => imageExtRe.test(file))
+			.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+	: [];
 
-// Repeat 3 times in base (12 items) and duplicate (24 items) for a continuous seamless loop
-const row1Items = [...row1, ...row1, ...row1];
-const row1Track = [...row1Items, ...row1Items];
+const columns: string[][] = [[], [], []];
+commentFiles.forEach((file, idx) => {
+	columns[idx % 3].push(file);
+});
 
-const row2Items = [...row2, ...row2, ...row2];
-const row2Track = [...row2Items, ...row2Items];
-
-const row3Items = [...row3, ...row3, ...row3];
-const row3Track = [...row3Items, ...row3Items];
+const hasOverflowPotential = commentFiles.length > 2;
 ---
 
 <section class="w-full pt-10 pb-0 space-y-8 md:space-y-10">
-	<div class="pt-12 md:pt-16 space-y-8 md:space-y-10">
+	<div class="pt-12 md:pt-16 space-y-6 md:space-y-8">
 		<SectionHeader>
 			<h1>le public en parle</h1>
 			<p>la notoriété, ça se lit dans les commentaires.</p>
 		</SectionHeader>
 
-		<!-- <div class="relative w-full overflow-hidden py-2 space-y-4 sm:space-y-5">
-			<div class="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-20 md:w-32 bg-gradient-to-r from-white to-transparent z-10"></div>
-			<div class="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-20 md:w-32 bg-gradient-to-l from-white to-transparent z-10"></div>
+		{
+			commentFiles.length > 0 && (
+				<div class="space-y-3">
+					<div id="audience-comments-viewport" class="relative">
+						<div
+							id="audience-comments-clip"
+							class="overflow-hidden transition-[max-height] duration-700 ease-in-out motion-reduce:transition-none"
+						>
+							<div
+								id="audience-comments-grid"
+								class="grid grid-cols-1 md:grid-cols-3 gap-2 md:gap-3 items-start"
+							>
+								{columns.map((col, colIdx) => (
+									<div
+										class="flex flex-col gap-2 md:gap-3"
+										data-comment-col={colIdx}
+									>
+										{col.map((filename, itemIdx) => (
+											<div
+												class="overflow-hidden rounded-xl border border-border bg-card shadow-xs"
+												data-comment-item
+											>
+												<img
+													src={`/comments/${encodeURIComponent(filename)}`}
+													alt={`Commentaire du public ${colIdx + itemIdx * 3 + 1}`}
+													loading={itemIdx < 2 ? "eager" : "lazy"}
+													decoding="async"
+													class="block w-full h-auto select-none"
+												/>
+											</div>
+										))}
+									</div>
+								))}
+							</div>
+						</div>
 
-			<div class="marquee-track-row1 flex items-center">
-				{row1Track.map((img, idx) => (
-					<div class="shrink-0 flex items-center justify-center h-28 sm:h-32 md:h-36 p-2.5 sm:p-3 rounded-xl md:rounded-2xl border border-border bg-card shadow-xs hover:border-primary/40 hover:shadow-md transition-all duration-200 mr-4 sm:mr-5">
-						<Image
-							src={img}
-							alt={`Audience comment ${idx + 1}`}
-							class="h-full w-auto max-w-none object-contain rounded-lg select-none pointer-events-none"
-						/>
+						{hasOverflowPotential && (
+							<div
+								id="audience-comments-fade"
+								class="pointer-events-none absolute bottom-0 left-0 right-0 h-28 md:h-36 bg-gradient-to-t from-background via-background/70 to-transparent hidden"
+								aria-hidden="true"
+							/>
+						)}
 					</div>
-				))}
-			</div>
 
-			<div class="marquee-track-row2 flex items-center">
-				{row2Track.map((img, idx) => (
-					<div class="shrink-0 flex items-center justify-center h-28 sm:h-32 md:h-36 p-2.5 sm:p-3 rounded-xl md:rounded-2xl border border-border bg-card shadow-xs hover:border-primary/40 hover:shadow-md transition-all duration-200 mr-4 sm:mr-5">
-						<Image
-							src={img}
-							alt={`Audience comment ${idx + 1}`}
-							class="h-full w-auto max-w-none object-contain rounded-lg select-none pointer-events-none"
-						/>
-					</div>
-				))}
-			</div>
-
-			<div class="marquee-track-row3 flex items-center">
-				{row3Track.map((img, idx) => (
-					<div class="shrink-0 flex items-center justify-center h-28 sm:h-32 md:h-36 p-2.5 sm:p-3 rounded-xl md:rounded-2xl border border-border bg-card shadow-xs hover:border-primary/40 hover:shadow-md transition-all duration-200 mr-4 sm:mr-5">
-						<Image
-							src={img}
-							alt={`Audience comment ${idx + 1}`}
-							class="h-full w-auto max-w-none object-contain rounded-lg select-none pointer-events-none"
-						/>
-					</div>
-				))}
-			</div>
-		</div> -->
+					{hasOverflowPotential && (
+						<div
+							id="load-more-comments-wrap"
+							class="hidden justify-center pt-2 pb-4"
+						>
+							<PillButton
+								id="load-more-comments"
+								text="+ de commentaires"
+								ariaControls="audience-comments-grid"
+								ariaExpanded={false}
+							/>
+						</div>
+					)}
+				</div>
+			)
+		}
 	</div>
 </section>
 
-<style>
-	@keyframes marquee-left {
-		0% {
-			transform: translateX(0%);
+<script>
+	const INITIAL_VISIBLE = 2;
+	const DESKTOP_STEP_PER_COL = 2;
+	const MOBILE_STEP = 6;
+
+	function initAudienceComments() {
+		const clip = document.getElementById("audience-comments-clip");
+		const grid = document.getElementById("audience-comments-grid");
+		const fade = document.getElementById("audience-comments-fade");
+		const buttonWrap = document.getElementById("load-more-comments-wrap");
+		const button = document.getElementById("load-more-comments");
+
+		if (!clip || !grid) return;
+
+		const colEls = Array.from(
+			grid.querySelectorAll<HTMLElement>("[data-comment-col]"),
+		);
+		const allItems = Array.from(
+			grid.querySelectorAll<HTMLElement>("[data-comment-item]"),
+		);
+		const images = Array.from(grid.querySelectorAll<HTMLImageElement>("img"));
+
+		let clickCount = 0;
+
+		const measureLimit = (limitCount: number, isThreeCols: boolean): number => {
+			const gridTop = grid.getBoundingClientRect().top;
+
+			if (!isThreeCols) {
+				const target = allItems[Math.min(limitCount, allItems.length) - 1];
+				if (!target) return grid.scrollHeight;
+				return Math.ceil(target.getBoundingClientRect().bottom - gridTop);
+			}
+
+			let maxBottom = 0;
+			for (const col of colEls) {
+				const items = col.querySelectorAll<HTMLElement>("[data-comment-item]");
+				if (items.length === 0) continue;
+				const target = items[Math.min(limitCount, items.length) - 1];
+				const bottom = target.getBoundingClientRect().bottom - gridTop;
+				if (bottom > maxBottom) {
+					maxBottom = bottom;
+				}
+			}
+			return Math.ceil(maxBottom);
+		};
+
+		const updateLayout = () => {
+			const isThreeCols = window.matchMedia("(min-width: 768px)").matches;
+			const visibleLimit = isThreeCols
+				? INITIAL_VISIBLE + clickCount * DESKTOP_STEP_PER_COL
+				: INITIAL_VISIBLE + clickCount * MOBILE_STEP;
+			const totalHeight = grid.scrollHeight;
+			const targetHeight = measureLimit(visibleLimit, isThreeCols);
+
+			const maxColLength = colEls.reduce(
+				(max, col) =>
+					Math.max(
+						max,
+						col.querySelectorAll("[data-comment-item]").length,
+					),
+				0,
+			);
+
+			const hasMoreByCount = isThreeCols
+				? visibleLimit < maxColLength
+				: visibleLimit < allItems.length;
+
+			const hasReachedEnd =
+				!hasMoreByCount || (totalHeight > 0 && targetHeight >= totalHeight - 8);
+
+			if (hasReachedEnd) {
+				clip.style.maxHeight = "none";
+				clip.classList.remove("overflow-hidden");
+				clip.classList.add("overflow-visible");
+				fade?.classList.add("hidden");
+				buttonWrap?.classList.add("hidden");
+				buttonWrap?.classList.remove("flex");
+				button?.setAttribute("aria-expanded", "true");
+			} else {
+				clip.style.maxHeight = `${targetHeight}px`;
+				clip.classList.add("overflow-hidden");
+				clip.classList.remove("overflow-visible");
+				fade?.classList.remove("hidden");
+				buttonWrap?.classList.remove("hidden");
+				buttonWrap?.classList.add("flex");
+				button?.setAttribute("aria-expanded", "false");
+			}
+		};
+
+		button?.addEventListener("click", () => {
+			clickCount += 1;
+			updateLayout();
+		});
+
+		const resizeObserver = new ResizeObserver(() => {
+			updateLayout();
+		});
+		resizeObserver.observe(grid);
+
+		for (const img of images) {
+			if (!img.complete) {
+				img.addEventListener("load", updateLayout, { once: true });
+			}
 		}
-		100% {
-			transform: translateX(-50%);
-		}
+
+		updateLayout();
 	}
 
-	@keyframes marquee-right {
-		0% {
-			transform: translateX(-50%);
-		}
-		100% {
-			transform: translateX(0%);
-		}
-	}
-
-	.marquee-track-row1 {
-		display: flex;
-		width: max-content;
-		animation: marquee-right 200s linear infinite;
-	}
-
-	.marquee-track-row2 {
-		display: flex;
-		width: max-content;
-		animation: marquee-left 200s linear infinite;
-	}
-
-	.marquee-track-row3 {
-		display: flex;
-		width: max-content;
-		animation: marquee-right 200s linear infinite;
-	}
-
-	.marquee-track-row1:hover,
-	.marquee-track-row2:hover,
-	.marquee-track-row3:hover {
-		animation-play-state: paused;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.marquee-track-row1,
-		.marquee-track-row2,
-		.marquee-track-row3 {
-			animation-play-state: paused;
-		}
-	}
-</style>
+	initAudienceComments();
+</script>
