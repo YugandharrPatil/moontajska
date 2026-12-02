@@ -8,7 +8,7 @@
 	"scripts": {
 		"dev": "astro dev",
 		"build": "astro build",
-		"start": "astro preview",
+		"start": "LOCAL_PREVIEW=1 astro build && LOCAL_PREVIEW=1 astro preview",
 		"astro": "astro",
 		"check": "biome check",
 		"lint": "biome lint",
@@ -48,6 +48,7 @@
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.8",
+		"@astrojs/node": "^11.1.14",
 		"@biomejs/biome": "2.6.8",
 		"@iconify-json/fa6-brands": "^1.2.6",
 		"@types/react": "^19.3.0",

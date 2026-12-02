@@ -4,7 +4,7 @@ import path from "node:path";
 import SectionHeader from "./section-heading.astro";
 import PillButton from "./ui/pill-button.astro";
 
-const commentsDir = path.join(process.cwd(), "public", "comments");
+const commentsDir = path.join(process.cwd(), "public", "comments", "edited");
 const imageExtRe = /\.(png|jpe?g|webp|avif|gif)$/i;
 
 const commentFiles = fs.existsSync(commentsDir)
@@ -22,8 +22,8 @@ commentFiles.forEach((file, idx) => {
 const hasOverflowPotential = commentFiles.length > 2;
 ---
 
-<section class="w-full pt-10 pb-0 space-y-8 md:space-y-10">
-	<div class="pt-12 md:pt-16 space-y-6 md:space-y-8">
+<section class="w-full space-y-8 pt-10 pb-0 md:space-y-10">
+	<div class="space-y-6 pt-12 md:space-y-8 md:pt-16">
 		<SectionHeader>
 			<h1>le public en parle</h1>
 			<p>la notoriété, ça se lit dans les commentaires.</p>
@@ -39,7 +39,7 @@ const hasOverflowPotential = commentFiles.length > 2;
 						>
 							<div
 								id="audience-comments-grid"
-								class="grid grid-cols-1 md:grid-cols-3 gap-2 md:gap-3 items-start"
+								class="grid grid-cols-1 items-start gap-2 md:grid-cols-3 md:gap-3"
 							>
 								{columns.map((col, colIdx) => (
 									<div
@@ -48,15 +48,15 @@ const hasOverflowPotential = commentFiles.length > 2;
 									>
 										{col.map((filename, itemIdx) => (
 											<div
-												class="overflow-hidden rounded-xl border border-border bg-card shadow-xs"
+												class="border-border bg-card overflow-hidden rounded-xl border shadow-xs"
 												data-comment-item
 											>
 												<img
-													src={`/comments/${encodeURIComponent(filename)}`}
+													src={`/comments/edited/${encodeURIComponent(filename)}`}
 													alt={`Commentaire du public ${colIdx + itemIdx * 3 + 1}`}
 													loading={itemIdx < 2 ? "eager" : "lazy"}
 													decoding="async"
-													class="block w-full h-auto select-none"
+													class="block h-auto w-full select-none"
 												/>
 											</div>
 										))}
@@ -68,7 +68,7 @@ const hasOverflowPotential = commentFiles.length > 2;
 						{hasOverflowPotential && (
 							<div
 								id="audience-comments-fade"
-								class="pointer-events-none absolute bottom-0 left-0 right-0 h-28 md:h-36 bg-gradient-to-t from-background via-background/70 to-transparent hidden"
+								class="from-background via-background/70 pointer-events-none absolute right-0 bottom-0 left-0 hidden h-28 bg-gradient-to-t to-transparent md:h-36"
 								aria-hidden="true"
 							/>
 						)}
