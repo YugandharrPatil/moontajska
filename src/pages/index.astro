@@ -2,6 +2,10 @@
 import BookUs from "@/components/book-us.astro";
 import Cases from "@/components/cases.astro";
 import ClientTestimonials from "@/components/client-testimonials.astro";
+import FaqSection from "@/components/faq-section.astro";
+import OffersSection from "@/components/offers-section.astro";
+import ProcessSection from "@/components/process-section.astro";
+import ResultsSection from "@/components/results-section.astro";
 import Hero from "../components/hero.astro";
 import LogoSlider from "../components/logo-slider.astro";
 import PortfolioBento from "../components/portfolio-bento.astro";
@@ -13,8 +17,12 @@ import Layout from "../layouts/layout.astro";
 		<Hero />
 		<LogoSlider />
 		<PortfolioBento limit={1} showSeeMore={true} />
+		<ResultsSection />
 		<ClientTestimonials />
 		<Cases />
+		<ProcessSection />
+		<OffersSection />
 		<BookUs />
+		<FaqSection />
 	</main>
 </Layout>

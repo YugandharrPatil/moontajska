@@ -1,0 +1,43 @@
+---
+import SectionHeading from "./section-heading.astro";
+import "../styles/home-ext.css";
+---
+
+<section class="home-ext w-full space-y-6 md:space-y-8" id="process">
+	<SectionHeading>
+		<h2>notre process</h2>
+		<p>une méthode pour zéro pub banale.</p>
+	</SectionHeading>
+	<div>
+		<div class="slider" id="psl">
+			<article class="step">
+				<div class="n">écriture</div>
+				<div class="acr">m<i class="d">.</i>c<i class="d">.</i>u<i class="d">.</i></div>
+				<div class="full">moontajska cinematic universe</div>
+				<p class="pt"><b>mcu</b>on crée un univers pertinent au brief.</p>
+				<p class="pt"><b>mcu²</b>on écrit des punchlines.</p>
+			</article>
+			<article class="step">
+				<div class="n">préproduction</div>
+				<div class="acr">m<i class="d">.</i>a<i class="d">.</i>d<i class="d">.</i></div>
+				<div class="full">moontajska artistic details</div>
+				<p class="pt">
+					Casting, costumes, accessoires, décor, lumière, composition, mise en scène, son. Chaque détail préparé avec soin, pas à l'usine.
+				</p>
+			</article>
+			<article class="step">
+				<div class="n">postproduction</div>
+				<div class="acr">montage<sup>ska</sup></div>
+				<div class="full">le cut moontajska</div>
+				<p class="pt">
+					Une pub qui se regarde sans le son. Chaque coupe a une raison d'être. Toujours en avance sur le spectateur.
+				</p>
+			</article>
+		</div>
+		<div class="ctrl hide-wide">
+			<button type="button" data-s="psl" data-d="-1" aria-label="Précédent">‹</button>
+			<button type="button" data-s="psl" data-d="1" aria-label="Suivant">›</button>
+		</div>
+		<p class="foot">mcu² = mcw, moontajska comedy writing. w = u × u.</p>
+	</div>
+</section>

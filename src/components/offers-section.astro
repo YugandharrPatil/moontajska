@@ -1,0 +1,123 @@
+---
+import SectionHeading from "./section-heading.astro";
+import "../styles/home-ext.css";
+---
+
+<section class="home-ext w-full space-y-6 md:space-y-8" id="offre">
+	<SectionHeading>
+		<h2>nos offres</h2>
+		<p>des pubs qualité télé au prix des réseaux sociaux.</p>
+	</SectionHeading>
+	<div>
+		<div class="offer" id="osl">
+			<div class="plan">
+				<h3>universe</h3>
+				<p class="was"></p>
+				<div class="price">2 000 €<sup>HT</sup></div>
+				<p class="pn">en 2 semaines</p>
+				<ul>
+					<li>1 scénario original :<br />retours illimités</li>
+					<li>3 hooks</li>
+					<li>briefs casting, production,<br />réalisation et montage</li>
+					<li>vous tournez avec votre équipe</li>
+					<li>montage : retours illimités</li>
+				</ul>
+				<a class="btn" href="#book-us">parlons-en</a>
+			</div>
+			<div class="plan hero2">
+				<span class="ribbon">prix de lancement*</span>
+				<h3>hero</h3>
+				<p class="was"><s>8 000 € HT</s></p>
+				<div class="price">5 000 €<sup>HT</sup></div>
+				<p class="pn">en 4 semaines</p>
+				<ul>
+					<li>universe inclus</li>
+					<li>pré-production</li>
+					<li>1 jour de tournage</li>
+					<li>2 comédiens, 1 décor</li>
+					<li>1 chef op, 1 réalisateur</li>
+					<li>montage : retours illimités</li>
+					<li>1 pub master × 3 hooks<br />× 2 formats (9:16, 16:9)</li>
+				</ul>
+				<p class="opt" style="white-space: nowrap">
+					pub supplémentaire 1 500 € HT
+				</p>
+				<a class="btn" href="#book-us">parlons-en</a>
+			</div>
+			<div class="plan">
+				<h3>4 saisons</h3>
+				<p class="was"></p>
+				<div class="price ask">sur demande</div>
+				<p class="pn">une pub par trimestre</p>
+				<ul>
+					<li>4 pubs hero incluses</li>
+					<li>stratégie annuelle</li>
+					<li>conseil mensuel</li>
+					<li>séminaires :<br />écriture, réalisation, montage</li>
+					<li>tests de concepts<br />en vidéo interne</li>
+				</ul>
+				<a class="btn" href="#book-us">parlons-en</a>
+			</div>
+		</div>
+		<div class="ctrl hide-wide">
+			<button type="button" data-s="osl" data-d="-1" aria-label="Précédent">‹</button>
+			<button type="button" data-s="osl" data-d="1" aria-label="Suivant">›</button>
+		</div>
+		<p class="ofoot">* prix de lancement valable avant le 1er janvier 2027.</p>
+	</div>
+
+	<script>
+		function setupHomeSliders() {
+			const buttons = document.querySelectorAll(
+				".home-ext .ctrl button",
+			) as NodeListOf<HTMLButtonElement>;
+			buttons.forEach((b) => {
+				if (b.dataset.bound === "1") return;
+				b.dataset.bound = "1";
+				b.addEventListener("click", () => {
+					const targetId = b.dataset.s;
+					if (!targetId) return;
+					const s = document.getElementById(targetId);
+					if (!s) return;
+					s.scrollBy({
+						left: Number(b.dataset.d) * s.clientWidth * 0.86,
+						behavior: "smooth",
+					});
+				});
+			});
+
+			if (!(window as any).__homeExtKeyBound) {
+				(window as any).__homeExtKeyBound = true;
+				document.addEventListener("keydown", (e) => {
+					if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+					const active = document.activeElement as HTMLElement | null;
+					const s = active?.closest(".home-ext .slider, .home-ext .offer") as HTMLElement | null;
+					if (s) {
+						s.scrollBy({
+							left: (e.key === "ArrowRight" ? 1 : -1) * s.clientWidth * 0.86,
+							behavior: "smooth",
+						});
+					}
+				});
+			}
+
+			const osl = document.getElementById("osl");
+			if (osl && window.innerWidth <= 860) {
+				requestAnimationFrame(() => {
+					const h = osl.children[1] as HTMLElement | undefined;
+					if (h) {
+						osl.scrollLeft =
+							h.offsetLeft - osl.offsetLeft - (osl.clientWidth - h.clientWidth) / 2;
+					}
+				});
+			}
+		}
+
+		document.addEventListener("astro:page-load", setupHomeSliders);
+		if (document.readyState === "loading") {
+			document.addEventListener("DOMContentLoaded", setupHomeSliders);
+		} else {
+			setupHomeSliders();
+		}
+	</script>
+</section>
