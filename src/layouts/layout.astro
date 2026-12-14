@@ -1,7 +1,7 @@
 ---
 import { ClientRouter } from "astro:transitions";
-import Navbar from "../components/navbar.astro";
 import Footer from "../components/footer.astro";
+import Navbar from "../components/navbar.astro";
 import "../styles/global.css";
 
 type Props = {
@@ -9,6 +9,7 @@ type Props = {
 };
 
 const { title = "Moontajska Productions" } = Astro.props;
+const x = 10
 ---
 
 <!doctype html>
@@ -36,14 +37,14 @@ const { title = "Moontajska Productions" } = Astro.props;
 		<ClientRouter fallback="swap" />
 		<!-- Meta Pixel Code -->
 		<script is:inline>
-			!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+			!((f,b,e,v,n,t,s)=> {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 			n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 			n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-			t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+			t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)})(window,
 			document,'script','https://connect.facebook.net/en_US/fbevents.js');
 			fbq('init', '1681828033480456');
 			fbq('track', 'PageView');
-			document.addEventListener('astro:after-swap', function () {
+			document.addEventListener('astro:after-swap', () => {
 				if (typeof window.fbq === 'function') {
 					window.fbq('track', 'PageView');
 				}
@@ -51,7 +52,7 @@ const { title = "Moontajska Productions" } = Astro.props;
 		</script>
 		<!-- End Meta Pixel Code -->
 	</head>
-	<body class="bg-white text-primary font-sans m-0 p-0 w-full min-h-screen flex flex-col">
+	<body class="text-primary m-0 flex min-h-screen w-full flex-col bg-white p-0 font-sans">
 		<!-- Meta Pixel Code (noscript) -->
 		<noscript><img height="1" width="1" style="display:none"
 		src="https://www.facebook.com/tr?id=1681828033480456&ev=PageView&noscript=1" alt="" /></noscript>
