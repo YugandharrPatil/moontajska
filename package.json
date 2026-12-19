@@ -3,20 +3,20 @@
 	"type": "module",
 	"version": "0.0.1",
 	"engines": {
-		"node": ">=22.12.0"
+		"node": "24.x"
 	},
 	"scripts": {
 		"dev": "astro dev",
+		"prod": "LOCAL_PREVIEW=1 astro build && LOCAL_PREVIEW=1 astro preview",
 		"build": "astro build",
-		"start": "LOCAL_PREVIEW=1 astro build && LOCAL_PREVIEW=1 astro preview",
 		"astro": "astro",
 		"check": "biome check",
 		"lint": "biome lint",
 		"format": "biome format --write"
 	},
 	"dependencies": {
-		"@astrojs/react": "^7.1.2",
-		"@astrojs/vercel": "^11.0.18",
+		"@astrojs/react": "^7.1.10",
+		"@astrojs/vercel": "^12.0.2",
 		"@base-ui/react": "^1.9.0",
 		"@calcom/embed-react": "^1.5.3",
 		"@elysiajs/eden": "^1.4.9",
@@ -27,7 +27,7 @@
 		"@libsql/client": "^0.18.0",
 		"@sinclair/typebox": "^0.34.52",
 		"@tailwindcss/vite": "^4.2.4",
-		"astro": "^7.4.5",
+		"astro": "^7.5.2",
 		"astro-icon": "^1.2.0",
 		"class-variance-authority": "^0.7.1",
 		"cn": "^0.5.2",
@@ -47,8 +47,8 @@
 		"zod": "^4.6.7"
 	},
 	"devDependencies": {
-		"@astrojs/check": "^0.9.8",
-		"@astrojs/node": "^11.1.14",
+		"@astrojs/check": "^0.9.12",
+		"@astrojs/node": "^11.2.1",
 		"@biomejs/biome": "2.6.8",
 		"@iconify-json/fa6-brands": "^1.2.6",
 		"@types/react": "^19.3.0",

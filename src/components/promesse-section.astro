@@ -1,0 +1,27 @@
+---
+import SectionHeading from "./section-heading.astro";
+import VimeoEmbed from "./vimeo-embed.astro";
+
+const PROMESSE_VIDEO_ID = "882848412";
+---
+
+<section class="w-full space-y-6 md:space-y-8" id="promesse">
+	<SectionHeading>
+		<h2>notre promesse</h2>
+		<p>
+			des pubs high concept, qualité cinéma, prix réseaux sociaux, livrées en quatre semaines.
+		</p>
+	</SectionHeading>
+
+	<div class="mx-auto max-w-5xl">
+		<div class="border-border relative w-full overflow-hidden rounded-xl border bg-black shadow-sm sm:rounded-2xl">
+			<VimeoEmbed
+				videoId={PROMESSE_VIDEO_ID}
+				title="Notre promesse"
+				aspect="landscape"
+				class="w-full"
+				hero
+			/>
+		</div>
+	</div>
+</section>

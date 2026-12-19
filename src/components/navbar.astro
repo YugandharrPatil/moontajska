@@ -1,8 +1,7 @@
 ---
 import { Image } from "astro:assets";
-import { Menu, X } from "lucide-react";
 import logo from "../assets/Moontajska_logo.png";
-import { Button } from "./ui/button";
+import MobileNavDropdown from "./react/mobile-nav-dropdown.tsx";
 import PillButton from "./ui/pill-button.astro";
 
 const LINKS = [
@@ -32,7 +31,7 @@ const LINKS = [
 <header class="sticky top-0 z-50 bg-white">
 	<div class="relative mx-auto flex w-full max-w-300 items-center justify-between px-4 py-4 md:px-8 md:py-6">
 		<div class="logo-container">
-			<a href="/">
+			<a href="/" id="navbar-logo-link">
 				<Image
 					src={logo}
 					alt="Moontajska Productions"
@@ -58,85 +57,27 @@ const LINKS = [
 					<PillButton href={link.href} text="book a call" />
 				))}
 			</div>
-			<Button
-				id="mobile-menu-btn"
-				variant="outline"
-				size="icon"
-				className="md:hidden"
-				aria-label="Menu"
-				aria-expanded="false"
-			>
-				<Menu id="mobile-menu-icon" className="text-foreground size-5" />
-				<X id="mobile-close-icon" className="text-foreground hidden size-5" />
-			</Button>
+			<MobileNavDropdown client:load links={LINKS} />
 		</nav>
-
-		<!-- Mobile Menu -->
-		<div
-			id="mobile-menu"
-			class="absolute top-full left-0 z-50 hidden w-full flex-col items-center gap-6 border-t border-gray-100 bg-white py-8 shadow-xl md:hidden"
-		>
-			{LINKS.map((link) => (
-				<a
-					href={link.href}
-					class={
-						link.href === "/#book-us"
-							? "font-jost rounded-full border border-black px-6 py-2 text-sm tracking-[1px] text-[#1a1a1a] transition-all hover:bg-black hover:text-white"
-							: "text-[0.85rem] font-light tracking-[2px] text-[#1a1a1a] transition-opacity hover:opacity-60"
-					}
-				>
-					{link.text}
-				</a>
-			))}
-		</div>
 	</div>
 </header>
 
 <script>
-	function setupMobileMenu() {
-		const menuBtn = document.getElementById("mobile-menu-btn");
-		const mobileMenu = document.getElementById("mobile-menu");
-		const menuIcon = document.getElementById("mobile-menu-icon");
-		const closeIcon = document.getElementById("mobile-close-icon");
-
-		if (!menuBtn || !mobileMenu) return;
-
-		const toggleMenu = () => {
-			const isClosed = mobileMenu.classList.contains("hidden");
-			if (isClosed) {
-				mobileMenu.classList.remove("hidden");
-				mobileMenu.classList.add("flex");
-				menuBtn.setAttribute("aria-expanded", "true");
-				menuIcon?.classList.add("hidden");
-				closeIcon?.classList.remove("hidden");
-			} else {
-				mobileMenu.classList.add("hidden");
-				mobileMenu.classList.remove("flex");
-				menuBtn.setAttribute("aria-expanded", "false");
-				menuIcon?.classList.remove("hidden");
-				closeIcon?.classList.add("hidden");
+	function setupLogoScroll() {
+		const logoLink = document.getElementById("navbar-logo-link");
+		if (!logoLink) return;
+		logoLink.onclick = (e) => {
+			if (window.location.pathname === "/") {
+				e.preventDefault();
+				window.scrollTo({ top: 0, behavior: "smooth" });
 			}
 		};
-
-		menuBtn.onclick = toggleMenu;
-
-		const links = mobileMenu.querySelectorAll("a");
-		links.forEach((link) => {
-			link.onclick = () => {
-				mobileMenu.classList.add("hidden");
-				mobileMenu.classList.remove("flex");
-				menuBtn.setAttribute("aria-expanded", "false");
-				menuIcon?.classList.remove("hidden");
-				closeIcon?.classList.add("hidden");
-			};
-		});
 	}
 
-	// Re-run on initial load and Astro client navigation (ClientRouter)
-	document.addEventListener("astro:page-load", setupMobileMenu);
+	document.addEventListener("astro:page-load", setupLogoScroll);
 	if (document.readyState === "loading") {
-		document.addEventListener("DOMContentLoaded", setupMobileMenu);
+		document.addEventListener("DOMContentLoaded", setupLogoScroll);
 	} else {
-		setupMobileMenu();
+		setupLogoScroll();
 	}
 </script>

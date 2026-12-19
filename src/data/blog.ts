@@ -138,6 +138,43 @@ export const blogPosts: BlogPost[] = [
 				"When selling personal transformation, emotion and cinematic immersion create connection. Grounding psychological insight in recognizable human moments drives genuine action.",
 		},
 	},
+	{
+		id: "4",
+		title:
+			"Monty Python Meets Bathroom Taboos: Boku's Absurdist Comedy Spot",
+		image: "/blog/linkedin-thumb-4.jpg",
+		linkedinUrl: "https://lnkd.in/p/eUSkcs4S",
+		videoId: "851884840",
+		videoAspect: "landscape",
+		client: "Boku",
+		category: "Comedy Advertising",
+		readTime: "4 min read",
+		date: "November 2026",
+		excerpt:
+			"Channeling Monty Python-style absurdist humor to turn everyday toilet habits into an unforgettable brand film.",
+		stats: [
+			{ value: "3.9x", label: "Campaign ROAS" },
+			{ value: "+110%", label: "Share Rate" },
+			{ value: "1.9M+", label: "Organic & Paid Views" },
+		],
+		content: {
+			summary:
+				"Borrowing the deadpan escalation and British surrealism of Monty Python, we turned a taboo bathroom product into a theatrical sketch audiences actively wanted to watch and share.",
+			challenge:
+				"After initial social wins, Boku needed a fresh creative angle that stood out even further in crowded feeds without repeating the same joke.",
+			strategy: [
+				"Lean into classic Monty Python-style deadpan absurdity and theatrical timing.",
+				"Keep the product benefit unmistakable inside the first 3 seconds.",
+				"Build a shareable sketch rhythm that rewards rewatching.",
+			],
+			creativeHook:
+				"An unexpectedly solemn, theatrical premise that escalates into pure bathroom-humor absurdity within seconds.",
+			execution:
+				"Shot with crisp framing, period-inspired pacing, and straight-faced comedic performances, the spot elevated a utilitarian product into memorable entertainment.",
+			conclusion:
+				"Absurdist comedy cuts through feed fatigue faster than any product demo—when viewers laugh, they remember the brand.",
+		},
+	},
 	/*
 	{
 		id: "4",

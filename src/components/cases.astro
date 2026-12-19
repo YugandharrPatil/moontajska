@@ -1,5 +1,5 @@
 ---
-import CaseCard from "../components/case-card.astro";
+import CasesCarousel from "../components/react/cases-carousel.tsx";
 import SectionHeader from "../components/section-heading.astro";
 import { blogPosts } from "../data/blog";
 ---
@@ -12,8 +12,6 @@ import { blogPosts } from "../data/blog";
 		</p>
 	</SectionHeader>
 
-	<!-- 3 Cards in a Single Row linking to LinkedIn -->
-	<div class="grid grid-cols-1 gap-2 md:grid-cols-3 md:gap-3">
-		{blogPosts.slice(0, 3).map((post) => <CaseCard post={post} />)}
-	</div>
+	<!-- Carousel showing 3 cards on desktop, 1 on mobile, linking to LinkedIn -->
+	<CasesCarousel client:load posts={blogPosts} />
 </section>

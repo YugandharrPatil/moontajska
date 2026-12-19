@@ -1542,20 +1542,18 @@ import Layout from "@/layouts/layout.astro";
 
 	@media (max-width: 600px) {
 		.about-page .ov {
-			position: static;
-			width: auto;
-			transform: none;
-			max-height: 0;
-			overflow: hidden;
-			margin-top: 0;
-		}
-		.about-page .ov.on {
-			transform: none;
-			max-height: 20em;
-			margin-top: 8px;
+			width: 58%;
 		}
 		.about-page .ov h4 {
-			font-size: 24px;
+			font-size: clamp(18px, 5vw, 24px);
+			margin-bottom: 4px;
+		}
+		.about-page .ov p {
+			font-size: clamp(10.5px, 2.8vw, 14px);
+			line-height: 1.35;
+		}
+		.about-page .ov small.fn {
+			white-space: normal;
 		}
 	}
 </style>

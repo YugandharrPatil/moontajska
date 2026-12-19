@@ -5,6 +5,7 @@ import ClientTestimonials from "@/components/client-testimonials.astro";
 import FaqSection from "@/components/faq-section.astro";
 import Pricing from "@/components/pricing.astro";
 import ProcessSection from "@/components/process-section.astro";
+import PromesseSection from "@/components/promesse-section.astro";
 import ResultsSection from "@/components/results-section.astro";
 import Hero from "../components/hero.astro";
 import LogoSlider from "../components/logo-slider.astro";
@@ -17,9 +18,12 @@ import Layout from "../layouts/layout.astro";
 		<Hero />
 		<LogoSlider />
 		<PortfolioBento limit={1} showSeeMore={true} />
-		<ResultsSection />
-		<ClientTestimonials />
+		<div class="space-y-6 md:space-y-8">
+			<ResultsSection />
+			<ClientTestimonials />
+		</div>
 		<Cases />
+		<PromesseSection />
 		<ProcessSection />
 		<Pricing />
 		<BookUs />
