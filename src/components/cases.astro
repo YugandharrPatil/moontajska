@@ -1,7 +1,7 @@
 ---
 import CasesCarousel from "../components/react/cases-carousel.tsx";
 import SectionHeader from "../components/section-heading.astro";
-import { blogPosts } from "../data/blog";
+import { cases } from "../data/cases";
 ---
 
 <section id="cases" class="w-full space-y-6 md:space-y-8">
@@ -13,5 +13,5 @@ import { blogPosts } from "../data/blog";
 	</SectionHeader>
 
 	<!-- Carousel showing 3 cards on desktop, 1 on mobile, linking to LinkedIn -->
-	<CasesCarousel client:load posts={blogPosts} />
+	<CasesCarousel client:load cases={cases} />
 </section>

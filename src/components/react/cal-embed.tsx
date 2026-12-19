@@ -1,7 +1,8 @@
 import Cal, { getCalApi } from "@calcom/embed-react";
 import { useEffect } from "react";
+import { env } from "@/env";
 
-interface CalEmbedProps {
+type CalEmbedProps = {
 	/**
 	 * The Cal.com link (e.g. "username/30min" or "team/event-slug").
 	 * Defaults to PUBLIC_CAL_LINK from environment or a fallback slug.
@@ -15,11 +16,11 @@ interface CalEmbedProps {
 	 * Unique namespace for this embed instance.
 	 */
 	namespace?: string;
-}
+};
 
 export default function CalEmbed({
-	calLink = import.meta.env.PUBLIC_CAL_LINK || "moontajska/30min",
-	calOrigin = import.meta.env.PUBLIC_CAL_ORIGIN || "https://cal.com",
+	calLink = env.PUBLIC_CAL_LINK,
+	calOrigin = env.PUBLIC_CAL_ORIGIN,
 	namespace = "30min",
 }: CalEmbedProps) {
 	useEffect(() => {

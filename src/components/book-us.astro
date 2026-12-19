@@ -1,8 +1,9 @@
 ---
+import { env } from "@/env";
 import CalEmbed from "./react/cal-embed";
 import SectionHeader from "./section-heading.astro";
 
-const calLink = import.meta.env.PUBLIC_CAL_LINK;
+const calLink = env.PUBLIC_CAL_LINK;
 ---
 
 <section

@@ -10,21 +10,21 @@ export type Category =
 	| "Wellbeing"
 	| "Women's";
 
-export interface VideoItem {
+export type VideoItem = {
 	id: string;
 	title: string;
 	aspect: "portrait" | "landscape";
 	span: string;
 	category: Exclude<Category, "All">;
-}
+};
 
-export interface BentoSection {
+export type BentoSection = {
 	id?: string;
 	heading: string;
 	subheading: string;
 	leftVideos: VideoItem[];
 	rightVideos: VideoItem[];
-}
+};
 
 export const CATEGORIES: Category[] = [
 	"All",

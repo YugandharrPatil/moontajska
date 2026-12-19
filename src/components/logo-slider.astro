@@ -171,26 +171,27 @@ const brands: Brand[] = [
 ];
 ---
 
-<section class="w-screen relative left-1/2 -translate-x-1/2 py-0">
+<section class="relative left-1/2 w-screen -translate-x-1/2 py-0">
 	<div class="space-y-4 text-center">
-		<p class="text-base text-muted-foreground font-jost font-regular">
+		<p class="text-muted-foreground font-jost font-regular text-base">
 			nos vidéos ont fait exploser la notoriété (et la vente) des startups, des
 			applis, des marques DTC
 		</p>
 
-		<div class="relative w-full overflow-hidden py-3 md:py-4 border-y border-border">
+		<div class="border-border relative w-full overflow-hidden border-y py-3 md:py-4">
 			<!-- Infinite ticker -->
-			<div class="animate-marquee flex items-center gap-8 md:gap-16 whitespace-nowrap py-1">
+			<div class="animate-marquee flex items-center gap-8 py-1 whitespace-nowrap md:gap-16">
 				{
+					
 					// Duplicate twice for continuous seamless loop
 					[...brands, ...brands].map((brand) => (
-						<div class="flex items-center justify-center shrink-0 h-8 md:h-12 px-1.5 md:px-2 group opacity-75 hover:opacity-100 transition-opacity">
+						<div class="group flex h-8 shrink-0 items-center justify-center px-1.5 opacity-75 transition-opacity hover:opacity-100 md:h-12 md:px-2">
 							<img
 								src={brand.logo}
 								alt={brand.alt}
 								loading="lazy"
 								class={cn(
-									"w-auto object-contain select-none pointer-events-none dark:invert h-[calc(var(--logo-h)*0.7)] md:h-[var(--logo-h)]",
+									"pointer-events-none h-[calc(var(--logo-h)*0.7)] w-auto object-contain select-none md:h-[var(--logo-h)] dark:invert",
 									brand.class,
 								)}
 								style={`--logo-h: ${brand.height}px;`}

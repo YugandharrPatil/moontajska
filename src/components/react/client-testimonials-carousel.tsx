@@ -1,17 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { CarouselShell } from "@/components/react/carousel-shell";
+import { CarouselItem } from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
-import {
-	Carousel,
-	type CarouselApi,
-	CarouselContent,
-	CarouselItem,
-	CarouselNext,
-	CarouselPrevious,
-} from "@/components/ui/carousel";
 
-interface Testimonial {
+type Testimonial = {
 	quote: string;
 	author: string;
 	role?: string;
@@ -19,7 +12,7 @@ interface Testimonial {
 	logo?: string;
 	logoClass?: string;
 	initials?: string;
-}
+};
 
 const testimonials: Testimonial[] = [
 	{
@@ -103,109 +96,52 @@ const testimonials: Testimonial[] = [
 ];
 
 export default function ClientTestimonialsCarousel() {
-	const [api, setApi] = useState<CarouselApi>();
-	const [current, setCurrent] = useState(0);
-	const [count, setCount] = useState(0);
-
-	useEffect(() => {
-		if (!api) return;
-
-		setCount(api.scrollSnapList().length);
-		setCurrent(api.selectedScrollSnap());
-
-		const onSelect = () => {
-			setCurrent(api.selectedScrollSnap());
-		};
-
-		api.on("select", onSelect);
-		api.on("reInit", onSelect);
-
-		return () => {
-			api.off("select", onSelect);
-		};
-	}, [api]);
-
 	return (
-		<div className="relative px-0 sm:px-1 md:px-0">
-			<Carousel
-				opts={{
-					align: "start",
-					loop: true,
-					slidesToScroll: 1,
-				}}
-				setApi={setApi}
-				className="w-full"
-			>
-				<CarouselContent className="-ml-2 items-stretch py-2 md:-ml-3">
-					{testimonials.map((item, index) => (
-						<CarouselItem
-							key={`${item.author}-${index}`}
-							className="flex shrink-0 basis-full pl-2 sm:basis-1/2 md:pl-3 lg:basis-1/3"
-						>
-							<div className="border-border/80 flex w-full flex-col justify-between rounded-2xl border bg-white p-6 text-left shadow-xs transition-all duration-300 hover:border-black/30 hover:shadow-md">
-								<div className="space-y-4">
-									{/* Brand Logo / Brand Text */}
-									<div className="flex min-h-[28px] items-center">
-										{item.logo ? (
-											<img
-												src={item.logo}
-												alt={`${item.company} logo`}
-												loading="lazy"
-												className={cn(
-													"pointer-events-none h-5 w-auto object-contain object-left select-none",
-													item.logoClass,
-												)}
-											/>
-										) : (
-											<span className="text-base font-black tracking-tight text-black uppercase">
-												{item.company}
-											</span>
+		<CarouselShell slideKeyPrefix="testimonial-slide">
+			{testimonials.map((item) => (
+				<CarouselItem
+					key={`${item.company}-${item.author}`}
+					className="flex shrink-0 basis-full pl-2 sm:basis-1/2 md:pl-3 lg:basis-1/3"
+				>
+					<div className="border-border/80 flex w-full flex-col justify-between rounded-2xl border bg-white p-6 text-left shadow-xs transition-all duration-300 hover:border-black/30 hover:shadow-md">
+						<div className="space-y-4">
+							{/* Brand Logo / Brand Text */}
+							<div className="flex min-h-[28px] items-center">
+								{item.logo ? (
+									<img
+										src={item.logo}
+										alt={`${item.company} logo`}
+										loading="lazy"
+										className={cn(
+											"pointer-events-none h-5 w-auto object-contain object-left select-none",
+											item.logoClass,
 										)}
-									</div>
-
-									{/* Testimonial Quote */}
-									<p className="text-foreground text-justify text-sm leading-relaxed font-normal sm:text-sm">
-										{item.quote}
-									</p>
-								</div>
-
-								{/* Author & Role */}
-								<div className="mt-auto pt-4">
-									<div className="text-foreground text-sm font-semibold">
-										{item.author}
-									</div>
-									<div className="text-muted-foreground mt-0.5 text-sm font-medium">
-										{item.role}
-									</div>
-								</div>
+									/>
+								) : (
+									<span className="text-base font-black tracking-tight text-black uppercase">
+										{item.company}
+									</span>
+								)}
 							</div>
-						</CarouselItem>
-					))}
-				</CarouselContent>
 
-				{/* Side arrow buttons perfectly centered vertically on cards */}
-				<CarouselPrevious className="bg-background/95 border-border hover:bg-muted inset-y-auto !top-1/2 -left-4 flex size-9 -translate-y-1/2 shadow-md backdrop-blur-xs md:-left-5 lg:-left-6" />
-				<CarouselNext className="bg-background/95 border-border hover:bg-muted inset-y-auto !top-1/2 -right-4 flex size-9 -translate-y-1/2 shadow-md backdrop-blur-xs md:-right-5 lg:-right-6" />
-			</Carousel>
+							{/* Testimonial Quote */}
+							<p className="text-foreground text-justify text-sm leading-relaxed font-normal sm:text-sm">
+								{item.quote}
+							</p>
+						</div>
 
-			{/* Carousel Pagination Dots */}
-			{count > 1 && (
-				<div className="flex items-center justify-center gap-1.5 pt-6">
-					{Array.from({ length: count }).map((_, idx) => (
-						<button
-							key={idx}
-							type="button"
-							onClick={() => api?.scrollTo(idx)}
-							className={`h-2 cursor-pointer rounded-full transition-all duration-300 ${
-								current === idx
-									? "bg-primary w-6"
-									: "bg-muted-foreground/30 hover:bg-muted-foreground/60 w-2"
-							}`}
-							aria-label={`Go to slide ${idx + 1}`}
-						/>
-					))}
-				</div>
-			)}
-		</div>
+						{/* Author & Role */}
+						<div className="mt-auto pt-4">
+							<div className="text-foreground text-sm font-semibold">
+								{item.author}
+							</div>
+							<div className="text-muted-foreground mt-0.5 text-sm font-medium">
+								{item.role}
+							</div>
+						</div>
+					</div>
+				</CarouselItem>
+			))}
+		</CarouselShell>
 	);
 }

@@ -1,18 +1,10 @@
 "use client";
-
-import React, {
-	useState,
-	useMemo,
-	useRef,
-	useEffect,
-	useCallback,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { ChevronDown } from "lucide-react";
 import {
 	CATEGORIES,
-	portfolioSections,
 	type Category,
+	portfolioSections,
 	type VideoItem,
 } from "@/data/portfolio";
 
@@ -29,7 +21,7 @@ function VideoCard({ video }: { video: VideoItem }) {
 	return (
 		<div
 			data-aspect={video.aspect}
-			className="relative w-full h-full overflow-hidden bg-black rounded-lg border border-border shadow-xs group"
+			className="border-border group relative h-full w-full overflow-hidden rounded-lg border bg-black shadow-xs"
 		>
 			<div
 				className={`relative w-full overflow-hidden bg-black ${
@@ -38,7 +30,7 @@ function VideoCard({ video }: { video: VideoItem }) {
 			>
 				<iframe
 					src={`https://player.vimeo.com/video/${cleanId}?autopause=0&loop=0&muted=0&title=1&portrait=0&byline=0`}
-					className="absolute inset-0 w-full h-full border-0"
+					className="absolute inset-0 h-full w-full border-0"
 					allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
 					referrerPolicy="strict-origin-when-cross-origin"
 					allowFullScreen
@@ -169,7 +161,7 @@ export default function PortfolioFilter() {
 		return () => {
 			resizeObserver.disconnect();
 		};
-	}, [updateMeasurements, leftCol, rightCol]);
+	}, [updateMeasurements]);
 
 	const handleCategoryChange = (category: Category) => {
 		setActiveCategory(category);
@@ -197,7 +189,7 @@ export default function PortfolioFilter() {
 							variant="ghost"
 							size="default"
 							onClick={() => handleCategoryChange(category)}
-							className={`h-7 md:h-8 rounded-full px-3 md:px-4 text-xs md:text-sm font-jost font-medium lowercase transition-all ${
+							className={`font-jost h-7 rounded-full px-3 text-xs font-medium lowercase transition-all md:h-8 md:px-4 md:text-sm ${
 								isActive
 									? "bg-muted text-foreground font-semibold"
 									: "text-muted-foreground hover:text-foreground"
@@ -222,13 +214,13 @@ export default function PortfolioFilter() {
 					{/* One Large Bento Box Grid without any section headings */}
 					<div
 						ref={gridRef}
-						className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3 items-start"
+						className="grid grid-cols-1 items-start gap-2 md:grid-cols-2 md:gap-3"
 					>
 						{/* Left Bento Column */}
 						<div className="grid grid-cols-2 gap-2 md:gap-3">
-							{leftCol.map((video, idx) => (
+							{leftCol.map((video) => (
 								<div
-									key={`${video.id}-left-${idx}`}
+									key={`${video.id}-left-${video.title}`}
 									className={
 										video.aspect === "landscape" ? "col-span-2" : "col-span-1"
 									}
@@ -240,9 +232,9 @@ export default function PortfolioFilter() {
 
 						{/* Right Bento Column */}
 						<div className="grid grid-cols-2 gap-2 md:gap-3">
-							{rightCol.map((video, idx) => (
+							{rightCol.map((video) => (
 								<div
-									key={`${video.id}-right-${idx}`}
+									key={`${video.id}-right-${video.title}`}
 									className={
 										video.aspect === "landscape" ? "col-span-2" : "col-span-1"
 									}
@@ -256,7 +248,7 @@ export default function PortfolioFilter() {
 
 				{/* Soft gradient fade overlay when clipped */}
 				{!hasReachedEnd && (
-					<div className="pointer-events-none absolute bottom-0 left-0 right-0 h-28 md:h-36 bg-gradient-to-t from-background via-background/70 to-transparent" />
+					<div className="from-background via-background/70 pointer-events-none absolute right-0 bottom-0 left-0 h-28 bg-gradient-to-t to-transparent md:h-36" />
 				)}
 			</div>
 
@@ -266,7 +258,7 @@ export default function PortfolioFilter() {
 					<button
 						type="button"
 						onClick={handleSeeMore}
-						className="inline-block text-base font-jost border border-black px-6 py-2 rounded-full transition-all hover:bg-black hover:text-white cursor-pointer"
+						className="font-jost inline-block cursor-pointer rounded-full border border-black px-6 py-2 text-base transition-all hover:bg-black hover:text-white"
 					>
 						+ de vidéos
 					</button>

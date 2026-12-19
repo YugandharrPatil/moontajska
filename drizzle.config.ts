@@ -1,12 +1,13 @@
-import { defineConfig } from "drizzle-kit";
 import "dotenv/config";
+import { defineConfig } from "drizzle-kit";
+import { env } from "./src/env";
 
 export default defineConfig({
 	schema: "./src/db/schema.ts",
 	out: "./drizzle",
 	dialect: "turso",
 	dbCredentials: {
-		url: process.env.TURSO_DATABASE_URL!,
-		authToken: process.env.TURSO_API_KEY || process.env.TURSO_AUTH_TOKEN,
+		url: env.TURSO_DATABASE_URL,
+		authToken: env.TURSO_API_KEY ?? env.TURSO_AUTH_TOKEN,
 	},
 });

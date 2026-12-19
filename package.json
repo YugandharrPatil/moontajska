@@ -12,7 +12,7 @@
 		"astro": "astro",
 		"check": "biome check",
 		"lint": "biome lint",
-		"format": "biome format --write"
+		"format": "biome check --write --unsafe"
 	},
 	"dependencies": {
 		"@astrojs/react": "^7.1.10",
@@ -26,6 +26,7 @@
 		"@hookform/resolvers": "^7.0.1",
 		"@libsql/client": "^0.18.0",
 		"@sinclair/typebox": "^0.34.52",
+		"@t3-oss/env-core": "^0.13.11",
 		"@tailwindcss/vite": "^4.2.4",
 		"astro": "^7.5.2",
 		"astro-icon": "^1.2.0",

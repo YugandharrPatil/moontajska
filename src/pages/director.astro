@@ -196,6 +196,7 @@ import Layout from "@/layouts/layout.astro";
 				</p>
 				<p class="intro-sk">Les quatre ingrédients de la recette Moontajska.</p>
 				<div class="flower">
+					{/* biome-ignore lint/a11y/useSemanticElements: interactive SVG diagram */}
 					<svg
 						id="fl"
 						viewBox="60 80 520 480"
@@ -274,11 +275,9 @@ import Layout from "@/layouts/layout.astro";
 						sel = k;
 						if (k) svg.dataset.sel = k;
 						else delete svg.dataset.sel;
-						svg
-							.querySelectorAll(".c")
-							.forEach((c) =>
-								c.classList.toggle("sel", (c as HTMLElement).dataset.k === k),
-							);
+						svg.querySelectorAll(".c").forEach((c) => {
+							c.classList.toggle("sel", (c as HTMLElement).dataset.k === k);
+						});
 						if (k) {
 							ov.innerHTML = `<h4 style="color:${D[k].c}">${D[k].n}</h4><p>${TXT[k]}</p>`;
 						}
@@ -357,7 +356,9 @@ import Layout from "@/layouts/layout.astro";
 
 					const setActive = (i: number) => {
 						cur = i;
-						tb.forEach((t, k) => t.classList.toggle("on", k === i));
+						tb.forEach((t, k) => {
+							t.classList.toggle("on", k === i);
+						});
 						pv.disabled = i === 0;
 						nx.disabled = i === sl.length - 1;
 					};
@@ -380,9 +381,9 @@ import Layout from "@/layouts/layout.astro";
 						if (scrollTimer !== null) clearTimeout(scrollTimer);
 						scrollTimer = window.setTimeout(upd, 60);
 					});
-					tb.forEach((t) =>
-						t.addEventListener("click", () => go(Number(t.dataset.i || 0))),
-					);
+					tb.forEach((t) => {
+						t.addEventListener("click", () => go(Number(t.dataset.i || 0)));
+					});
 					pv.addEventListener("click", () => go(cur - 1));
 					nx.addEventListener("click", () => go(cur + 1));
 					tr.tabIndex = 0;
@@ -414,18 +415,22 @@ import Layout from "@/layouts/layout.astro";
 						.map((_, k) => `<button type="button" aria-label="Photo ${k + 1}"></button>`)
 						.join("");
 					const ds = Array.from(dw.children) as HTMLButtonElement[];
-					const ud = () => ds.forEach((d, k) => d.classList.toggle("on", k === i));
+					const ud = () => {
+						ds.forEach((d, k) => {
+							d.classList.toggle("on", k === i);
+						});
+					};
 					ud();
 					t.addEventListener("scroll", () => {
 						i = Math.round(t.scrollLeft / t.clientWidth);
 						ud();
 					});
-					ds.forEach((d, k) =>
+					ds.forEach((d, k) => {
 						d.addEventListener("click", (e) => {
 							e.stopPropagation();
 							go(k);
-						}),
-					);
+						});
+					});
 				}
 			}
 
@@ -522,7 +527,10 @@ import Layout from "@/layouts/layout.astro";
 
 				function mkStars() {
 					let s = 7;
-					const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+					const rnd = () => {
+						s = (s * 16807) % 2147483647;
+						return s / 2147483647;
+					};
 					stars = [];
 					for (let i = 0; i < Math.round((W * H) / 900); i++) {
 						stars.push([rnd() * W, rnd() * H, rnd() * 1.1 + 0.2, rnd() * 6.28]);
@@ -555,7 +563,7 @@ import Layout from "@/layouts/layout.astro";
 
 				const TOTAL = T.reduce((s, x) => s + x[1], 0);
 				const ease = (t: number) =>
-					t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+					t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
 				const centerOf = (p: number[]) => [-p[0], -p[1]];
 
 				function state(t: number) {
@@ -1441,7 +1449,7 @@ import Layout from "@/layouts/layout.astro";
 
 	@media (prefers-reduced-motion: reduce) {
 		.about-page .c {
-			transition: none !important;
+			transition: none;
 		}
 	}
 
