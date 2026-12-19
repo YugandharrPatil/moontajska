@@ -1,8 +1,8 @@
 ---
-import VimeoEmbed from "./vimeo-embed.astro";
+import { type BentoSection, portfolioSections } from "../data/portfolio";
 import SectionHeading from "./section-heading.astro";
-import { portfolioSections, type BentoSection } from "../data/portfolio";
 import PillButton from "./ui/pill-button.astro";
+import VimeoEmbed from "./vimeo-embed.astro";
 
 export type Props = {
 	sections?: BentoSection[];
@@ -34,17 +34,17 @@ const displaySections = limit ? sections.slice(0, limit) : sections;
 		{displaySections.map((section) => (
 			<section class="space-y-6 md:space-y-8" id={section.id}>
 				{showSectionTitles && (
-					<div class="text-center max-w-xl mx-auto space-y-1.5 px-4">
-						<h3 class="text-2xl md:text-3xl font-heading font-medium tracking-tight text-foreground">
+					<div class="mx-auto max-w-xl space-y-1.5 px-4 text-center">
+						<h3 class="font-heading text-foreground text-2xl font-medium tracking-tight md:text-3xl">
 							{section.heading}
 						</h3>
-						<p class="font-subheading text-sm md:text-base text-muted-foreground font-normal">
+						<p class="font-subheading text-muted-foreground text-sm font-normal md:text-base">
 							{section.subheading}
 						</p>
 					</div>
 				)}
 
-				<div class="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3 items-start">
+				<div class="grid grid-cols-1 items-start gap-2 md:grid-cols-2 md:gap-3">
 					<!-- Left Column -->
 					<div class="grid grid-cols-2 gap-2 md:gap-3">
 						{section.leftVideos.map((video) => (
@@ -76,7 +76,7 @@ const displaySections = limit ? sections.slice(0, limit) : sections;
 	</div>
 	{showSeeMore && (
 		<div class="text-center">
-			<PillButton href="/portfolio" text="+ de vidéos" />
+			<PillButton href="/films" text="+ de vidéos" />
 		</div>
 	)}
 </div>
